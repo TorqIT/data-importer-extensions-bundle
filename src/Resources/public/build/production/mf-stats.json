@@ -20,13 +20,13 @@
       "api": ""
     },
     "globalName": "torqit_data_importer_extensions_bundle",
-    "pluginVersion": "2.9.4",
+    "pluginVersion": "2.9.5",
     "publicPath": "/bundles/torqitdataimporterextensions/build/production/"
   },
   "shared": [
     {
       "singleton": true,
-      "requiredVersion": "^5.29.3",
+      "requiredVersion": false,
       "shareScope": "default",
       "eager": true,
       "name": "antd",
@@ -53,7 +53,7 @@
     },
     {
       "singleton": true,
-      "requiredVersion": "^18.3.1",
+      "requiredVersion": false,
       "shareScope": "default",
       "eager": true,
       "name": "react-dom",
@@ -78,7 +78,7 @@
     },
     {
       "singleton": true,
-      "requiredVersion": "^18.3.1",
+      "requiredVersion": false,
       "shareScope": "default",
       "eager": true,
       "name": "react",

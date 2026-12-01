@@ -20,7 +20,7 @@
       "api": ""
     },
     "globalName": "torqit_data_importer_extensions_bundle",
-    "pluginVersion": "2.9.4",
+    "pluginVersion": "2.9.5",
     "publicPath": "/bundles/torqitdataimporterextensions/build/production/"
   },
   "shared": [
@@ -29,7 +29,7 @@
       "name": "antd",
       "version": "5.29.3",
       "singleton": true,
-      "requiredVersion": "^5.29.3",
+      "requiredVersion": false,
       "assets": {
         "js": {
           "async": [],
@@ -43,14 +43,15 @@
           "sync": []
         }
       },
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
     },
     {
       "id": "torqit_data_importer_extensions_bundle:react-dom",
       "name": "react-dom",
       "version": "18.3.1",
       "singleton": true,
-      "requiredVersion": "^18.3.1",
+      "requiredVersion": false,
       "assets": {
         "js": {
           "async": [],
@@ -64,14 +65,15 @@
           "sync": []
         }
       },
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
     },
     {
       "id": "torqit_data_importer_extensions_bundle:react",
       "name": "react",
       "version": "18.3.1",
       "singleton": true,
-      "requiredVersion": "^18.3.1",
+      "requiredVersion": false,
       "assets": {
         "js": {
           "async": [],
@@ -85,7 +87,8 @@
           "sync": []
         }
       },
-      "fallback": ""
+      "fallback": "",
+      "shareScope": "default"
     }
   ],
   "remotes": [
