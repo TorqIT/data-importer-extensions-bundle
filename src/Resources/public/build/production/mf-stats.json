@@ -20,7 +20,7 @@
       "api": ""
     },
     "globalName": "torqit_data_importer_extensions_bundle",
-    "pluginVersion": "2.9.5",
+    "pluginVersion": "2.9.6",
     "publicPath": "/bundles/torqitdataimporterextensions/build/production/"
   },
   "shared": [
