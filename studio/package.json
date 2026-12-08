@@ -34,7 +34,7 @@
     "react-dom": "18.3.x"
   },
   "overrides": {
-    "ws": "^8.23.0"
+    "undici": "^7.30.2"
   },
   "prettier": {
     "printWidth": 120
