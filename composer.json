@@ -18,7 +18,7 @@
         "pimcore/data-importer": "^2026.1.5 || ^2.4.5",
         "openspout/openspout": "^4.0",
         "pimcore/pimcore": "^2026.1 || ^12.3",
-        "torq/pimcore-helpers-bundle": "^3.0",
+        "torq/pimcore-helpers-bundle": "^4.0 || ^3.0",
         "symfony/intl": "^7.4"
     },
     "require-dev": {
