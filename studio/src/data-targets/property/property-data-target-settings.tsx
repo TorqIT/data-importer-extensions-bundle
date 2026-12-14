@@ -2,16 +2,18 @@ import React from "react";
 import { Input } from "antd";
 import { Form } from "@pimcore/studio-ui-bundle/components";
 import { type DynamicTypeDataTargetRenderProps } from "../../common/types/DynamicTypeDataTargetRegistry";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 export function PropertyDataTargetSettings({
     settings,
     onChange,
 }: DynamicTypeDataTargetRenderProps): React.JSX.Element {
+    const { t } = useTranslation();
     const s = settings.settings ?? {};
 
     return (
       <Form.Item
-        label="Property Name"
+        label={ t("data-importer-extensions.data-target.property.property-name") }
         required
       >
         <Input

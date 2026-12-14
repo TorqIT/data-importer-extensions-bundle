@@ -1,6 +1,7 @@
 import React from "react";
 import { Form, Input } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 interface RegexReplaceTransformerConfig {
     search?: string;
@@ -16,13 +17,14 @@ export const RegexReplaceTransformerForm = ({
     settings,
     onChange,
 }: RegexReplaceTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
     const update = (key: string, value: string): void => {
         onChange({ ...settings, [key]: value });
     };
 
     return (
       <TransformerSettingsLayout>
-        <Form.Item label="Pattern">
+        <Form.Item label={ t("data-importer-extensions.transformer.regex-replace.pattern") }>
           <Input
             onChange={ (e) => {
                         update("search", e.target.value);
@@ -30,7 +32,7 @@ export const RegexReplaceTransformerForm = ({
             value={ settings.search ?? "" }
           />
         </Form.Item>
-        <Form.Item label="Replace">
+        <Form.Item label={ t("data-importer-extensions.transformer.regex-replace.replace") }>
           <Input
             onChange={ (e) => {
                         update("replace", e.target.value);

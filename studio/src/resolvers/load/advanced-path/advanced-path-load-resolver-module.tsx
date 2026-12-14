@@ -9,7 +9,7 @@ export const AdvancedPathLoadResolverModule: AbstractModule = {
         getResolverRegistry(container).registerDynamicType({
             id: "loading.advancedPath",
             type: "advancedPath",
-            label: "Advanced Path",
+            label: "data-importer-extensions.resolver.loading-strategy.advancedPath",
             group: "loading",
             renderSettings(props: DynamicTypeResolverRenderProps) {
                 return <AdvancedPathLoadResolverSettings { ...props } />;

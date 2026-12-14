@@ -1,6 +1,7 @@
 import React from "react";
 import { Checkbox, Form, Input } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 interface ArrayValTransformerConfig {
     index?: string | number;
@@ -14,13 +15,14 @@ interface ArrayValTransformerFormProps {
 }
 
 export const ArrayValTransformerForm = ({ settings, onChange }: ArrayValTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
     const update = (key: string, value: any): void => {
         onChange({ ...settings, [key]: value });
     };
 
     return (
       <TransformerSettingsLayout>
-        <Form.Item label="Array Value (index or key)">
+        <Form.Item label={ t("data-importer-extensions.transformer.array-val.array-value-index-or-key") }>
           <Input
             onChange={ (e) => {
                         update("index", e.target.value);
@@ -28,7 +30,7 @@ export const ArrayValTransformerForm = ({ settings, onChange }: ArrayValTransfor
             value={ String(settings.index ?? 0) }
           />
         </Form.Item>
-        <Form.Item label="Search Arrays (recursive)">
+        <Form.Item label={ t("data-importer-extensions.transformer.array-val.search-arrays-recursive") }>
           <Checkbox
             checked={ settings.recursiveSearch ?? false }
             onChange={ (e) => {
@@ -36,7 +38,7 @@ export const ArrayValTransformerForm = ({ settings, onChange }: ArrayValTransfor
                     } }
           />
         </Form.Item>
-        <Form.Item label="Return null if key nonexistent">
+        <Form.Item label={ t("data-importer-extensions.transformer.array-val.return-null-if-key-nonexistent") }>
           <Checkbox
             checked={ settings.returnNullIfNotFound ?? false }
             onChange={ (e) => {

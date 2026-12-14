@@ -8,7 +8,7 @@ export const TableDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "table",
-            label: "Table",
+            label: "data-importer-extensions.data-target.table",
             supportsType() {
                 return true;
             },

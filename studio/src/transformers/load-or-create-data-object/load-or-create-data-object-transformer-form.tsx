@@ -1,6 +1,7 @@
 import React from "react";
 import { Checkbox, Form, Input } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 // Overrides core loadDataObject transformer. Adds createPath, publishOnCreate,
 // and createIfNotFound settings on top of the core load-by-id behaviour.
@@ -21,13 +22,14 @@ export const LoadOrCreateDataObjectTransformerForm = ({
     settings,
     onChange,
 }: LoadOrCreateDataObjectTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
     const update = (key: string, value: any): void => {
         onChange({ ...settings, [key]: value });
     };
 
     return (
       <TransformerSettingsLayout>
-        <Form.Item label="Create Path">
+        <Form.Item label={ t("data-importer-extensions.transformer.load-or-create-data-object.create-path") }>
           <Input
             onChange={ (e) => {
                         update("createPath", e.target.value);
@@ -36,7 +38,7 @@ export const LoadOrCreateDataObjectTransformerForm = ({
             value={ settings.createPath ?? "/" }
           />
         </Form.Item>
-        <Form.Item label="Publish on Create">
+        <Form.Item label={ t("data-importer-extensions.transformer.load-or-create-data-object.publish-on-create") }>
           <Checkbox
             checked={ settings.publishOnCreate ?? false }
             onChange={ (e) => {
@@ -44,7 +46,7 @@ export const LoadOrCreateDataObjectTransformerForm = ({
                     } }
           />
         </Form.Item>
-        <Form.Item label="Create if Not Found">
+        <Form.Item label={ t("data-importer-extensions.transformer.load-or-create-data-object.create-if-not-found") }>
           <Checkbox
             checked={ settings.createIfNotFound ?? false }
             onChange={ (e) => {

@@ -8,7 +8,7 @@ export const ObjectBrickFieldDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "objectBrickField",
-            label: "Object Brick Field",
+            label: "data-importer-extensions.data-target.objectBrickField",
             supportsType() {
                 return true;
             },

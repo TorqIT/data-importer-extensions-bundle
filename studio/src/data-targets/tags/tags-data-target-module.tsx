@@ -8,7 +8,7 @@ export const TagsDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "tags",
-            label: "Tags",
+            label: "data-importer-extensions.data-target.tags",
             supportsType() {
                 return true;
             },

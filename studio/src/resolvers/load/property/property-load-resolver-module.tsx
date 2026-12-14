@@ -9,7 +9,7 @@ export const PropertyLoadResolverModule: AbstractModule = {
         getResolverRegistry(container).registerDynamicType({
             id: "loading.property",
             type: "property",
-            label: "Property",
+            label: "data-importer-extensions.resolver.loading-strategy.property",
             group: "loading",
             renderSettings(props: DynamicTypeResolverRenderProps) {
                 return <PropertyLoadResolverSettings { ...props } />;

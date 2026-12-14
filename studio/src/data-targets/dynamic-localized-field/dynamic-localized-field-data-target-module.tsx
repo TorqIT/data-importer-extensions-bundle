@@ -8,7 +8,7 @@ export const DynamicLocalizedFieldDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "dynamicLocalizedField",
-            label: "Dynamic Localized Field",
+            label: "data-importer-extensions.data-target.dynamicLocalizedField",
             supportsType() {
                 return true;
             },

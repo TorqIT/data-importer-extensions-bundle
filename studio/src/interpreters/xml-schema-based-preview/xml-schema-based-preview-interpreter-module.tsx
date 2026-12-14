@@ -7,7 +7,7 @@ export const XmlSchemaBasedPreviewInterpreterModule: AbstractModule = {
     onInit() {
         getInterpreterRegistry(container).registerDynamicType({
             id: "XMLSchemaBasedPreview",
-            label: "XML Schema Based Preview",
+            label: "data-importer-extensions.interpreter.XMLSchemaBasedPreview",
             renderSettings() {
                 return <XmlSchemaBasedPreviewInterpreterSettings />;
             },
