@@ -9,8 +9,8 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
 
 /**
- * AdvancedParentStrategy that also falls back when the path cannot be built from the row, for
- * example when a placeholder's column is missing. The fallback folder is created if needed.
+ * AdvancedParentStrategy that also falls back when the row has no value for a placeholder of the
+ * path: the column is missing or empty. The fallback folder is created if needed.
  */
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'advancedParentWithFallback'])]
 class AdvancedParentWithFallbackStrategy extends AbstractAdvancedParentStrategy

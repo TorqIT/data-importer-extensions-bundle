@@ -7,8 +7,9 @@ use Pimcore\Model\Element\Service as ElementService;
 class AdvancedPathBuilder{
 
     /**
-     * Whether the row holds a value for every `$[...]` placeholder of the path. buildPath() itself
-     * does not fail on a missing key: PHP only raises a warning and the segment comes out empty.
+     * Whether the row holds a non-empty value for every `$[...]` placeholder of the path. A missing
+     * key, null and '' all count as no value. buildPath() itself does not fail on any of them: the
+     * segment just comes out empty.
      */
     public static function hasValuesForPlaceholders(array $inputData, string $path): bool
     {
@@ -21,6 +22,10 @@ class AdvancedPathBuilder{
                     return false;
                 }
                 $value = $value[$key];
+            }
+
+            if ($value === null || $value === '') {
+                return false;
             }
         }
 

@@ -271,13 +271,13 @@ Works like the Advanced Parent Strategy, building the path the same way as the A
 
 ### Advanced Parent Fallback On Error Strategy
 
-Works like the Advanced Parent Strategy, and also uses the **Fallback Path** when the path cannot be built from the row (for example when a column in the path is missing). The fallback folder is created if it does not exist.
+Works like the Advanced Parent Strategy, and also uses the **Fallback Path** when the row has no value for a column of the path: the column is missing, or its value is empty. The fallback folder is created if it does not exist.
 
 ### Find Parent (Advanced Fallback) Strategy
 
-Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. The static **Fallback Path** is used only if that folder cannot be resolved, which in practice means the built path is empty: empty values are dropped from it as described for the Advanced Path With Slash Strategy.
+Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. Empty values are dropped from that path as described for the Advanced Path With Slash Strategy. The static **Fallback Path** is used when nothing is left of it: the built path is empty, or it is the root folder, which is what a path such as `/$[0]` becomes when its values are empty. Elements are never placed in the root folder this way.
 
-"Not found" means the lookup returned nothing. A folder found by path or ID is used as the parent. An element placed in the fallback folder is saved as a plain object, even with **Create as variant** on.
+"Not found" means the lookup returned nothing. A folder found by path or ID is used as the parent. An element placed in a fallback folder is saved as a plain object, even with **Create as variant** on. A static **Fallback Path** that points to an object is treated like a found parent.
 
 ### Find Parent (Advanced Fallback + Sort Index) Strategy
 
