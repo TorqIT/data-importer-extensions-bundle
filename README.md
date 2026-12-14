@@ -220,6 +220,22 @@ This allows you to apply addition, subtraction, multiplication, or division with
 
 This allows you to do string replaces using [preg_replace](https://www.php.net/manual/en/function.preg-replace.php)
 
+### Filter Empty
+
+Removes the empty values (`null`, `''`, `[]`) from an array and re-indexes it. `0` and `'0'` are kept. Returns nothing when the input is not an array.
+
+### Index At
+
+Returns the element at the configured index or key of an array, for example `0` for the first element or `sku` for a named key.
+
+### If Not Empty
+
+Replaces every non-empty value with the configured value and leaves empty values untouched. Useful to turn "has a value" into a flag or a fixed option.
+
+### As HTML List
+
+Splits a string on the configured delimiter (default `|`) and returns an HTML bulleted list (`<ul><li>…</li></ul>`). Items are trimmed and HTML-escaped, and empty items are dropped. Use `\n`, `\r` or `\t` in the delimiter for a line break or tab. When the input is an array, the items of every element go into one list.
+
 ## Element Loading
 
 ### Advanced Path Strategy
@@ -227,6 +243,12 @@ This allows you to do string replaces using [preg_replace](https://www.php.net/m
 This allows loading objects using the **Path** syntax described earlier in this ReadMe.
 
 Using the example Excel file in the **Path** section you could load the Data Object at `/Products/Cars/GMC/Sierra/2015` using Path Syntax `/Products/Cars/$[1]/$[2]/$[0]`. 
+
+### Advanced Path With Slash Strategy
+
+Works like the Advanced Path Strategy, except that a slash inside a value starts a new folder level, so one column can hold several levels of the path. With `/Products/$[0]` and a value of `Cars/GMC`, the object is loaded from `/Products/Cars/GMC`. It does not support the regex operations.
+
+**A missing column or an empty value is dropped from the path, not treated as an error.** With `/Products/$[0]/$[1]` and an empty `$[1]`, the path becomes `/Products/<value of 0>`, and an object of the same class at that path is loaded and updated. Use it only where the columns of the path are always filled, or filter the empty rows out first.
 
 ### Property
 
@@ -242,6 +264,24 @@ This allows a data object to be loaded based on the value of a property stored o
 This allows locating objects using the **Path** syntax described earlier in this ReadMe.
 
 Using the example Excel file in the **Path** section you could create a Data Object with parent `/Products/Cars/GMC/Sierra/2015` using Path Syntax `/Products/Cars/$[1]/$[2]/$[0]`. 
+
+### Advanced Parent With Slash Strategy
+
+Works like the Advanced Parent Strategy, building the path the same way as the Advanced Path With Slash Strategy above. Empty values are dropped here too: the element goes into the shorter path, and into the root folder when every value of a path such as `/$[0]/$[1]` is empty. Start the path with a fixed folder to avoid that.
+
+### Advanced Parent Fallback On Error Strategy
+
+Works like the Advanced Parent Strategy, and also uses the **Fallback Path** when the row has no value for a column of the path: the column is missing, or its value is empty. The fallback folder is created if it does not exist.
+
+### Find Parent (Advanced Fallback) Strategy
+
+Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. Empty values are dropped from that path as described for the Advanced Path With Slash Strategy. The static **Fallback Path** is used when nothing is left of it: the built path is empty, or it is the root folder, which is what a path such as `/$[0]` becomes when its values are empty. Elements are never placed in the root folder this way.
+
+"Not found" means the lookup returned nothing. A folder found by path or ID is used as the parent. An element placed in a fallback folder is saved as a plain object, even with **Create as variant** on. A static **Fallback Path** that points to an object is treated like a found parent.
+
+### Find Parent (Advanced Fallback + Sort Index) Strategy
+
+Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen, the row holds a non-negative number and the parent found is an object, the element gets that index and its parent is switched to index sorting in ascending order. A folder is never switched to index sorting: rows without a number, and elements whose parent is a folder (found by path or ID, or the fallback folder), are placed as usual.
 
 # License
 

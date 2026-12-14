@@ -1,0 +1,39 @@
+# Transformers
+data-importer-extensions.transformer.as-html-list.delimiter: Delimiter
+data-importer-extensions.transformer.as-html-list.delimiter.help: Use \n, \r or \t for a line break or tab
+data-importer-extensions.transformer.if-not-empty.converted-value: Value When Not Empty
+data-importer-extensions.transformer.index-at.index: Index / Key
+
+# Loading strategies
+data-importer-extensions.resolver.loading-strategy.advancedPathWithSlash: Advanced Path With Slash
+data-importer-extensions.resolver.loading-strategy.advanced-path: Advanced Path
+data-importer-extensions.resolver.loading-strategy.advanced-path.required: Advanced path is required.
+data-importer-extensions.resolver.loading-strategy.advanced-path-with-slash.help: Dynamic path expression built from input data. A slash inside a value starts a new folder level.
+
+# Location strategies
+data-importer-extensions.resolver.location-strategy.advancedParentWithSlash: Advanced Parent With Slash
+data-importer-extensions.resolver.location-strategy.advancedParentWithFallback: Advanced Parent Fallback On Error
+data-importer-extensions.resolver.location-strategy.findParentWithAdvancedFallback: Find Parent (Advanced Fallback)
+data-importer-extensions.resolver.location-strategy.findParentWithAdvancedFallbackAndSortIndex: Find Parent (Advanced Fallback + Sort Index)
+data-importer-extensions.resolver.location-strategy.advanced-parent: Advanced Parent Path
+data-importer-extensions.resolver.location-strategy.advanced-parent.required: Advanced parent path is required.
+data-importer-extensions.resolver.location-strategy.advanced-parent.help: Dynamic path expression built from input data
+data-importer-extensions.resolver.location-strategy.advanced-parent-with-slash.help: Dynamic path expression built from input data. A slash inside a value starts a new folder level.
+data-importer-extensions.resolver.location-strategy.fallback-path: Fallback Path
+data-importer-extensions.resolver.location-strategy.fallback-path.unresolved-help: Used if the computed parent path cannot be resolved
+data-importer-extensions.resolver.location-strategy.fallback-path.missing-value-help: Used if a column of the parent path is missing or empty. Created if it does not exist.
+data-importer-extensions.resolver.location-strategy.fallback-path.advanced-fallback-help: Used if the advanced fallback parent cannot be resolved
+data-importer-extensions.resolver.location-strategy.find-strategy: Find Strategy
+data-importer-extensions.resolver.location-strategy.find-strategy.id: ID
+data-importer-extensions.resolver.location-strategy.find-strategy.path: Path
+data-importer-extensions.resolver.location-strategy.find-strategy.attribute: Attribute
+data-importer-extensions.resolver.location-strategy.attribute-class: Attribute Class
+data-importer-extensions.resolver.location-strategy.attribute-name: Attribute Name
+data-importer-extensions.resolver.location-strategy.attribute-language: Attribute Language
+data-importer-extensions.resolver.location-strategy.data-source-index: Data Source Index
+data-importer-extensions.resolver.location-strategy.advanced-fallback-parent: Advanced Fallback Parent
+data-importer-extensions.resolver.location-strategy.advanced-fallback-parent.required: Advanced fallback parent is required.
+data-importer-extensions.resolver.location-strategy.advanced-fallback-parent.help: Folder used when the parent is not found. Dynamic path expression built from input data; a slash inside a value starts a new folder level.
+data-importer-extensions.resolver.location-strategy.as-variant: Create as variant
+data-importer-extensions.resolver.location-strategy.sort-index-data-source-index: Sort Index Data Source Index
+data-importer-extensions.resolver.location-strategy.sort-index-data-source-index.help: Column holding the element's position among its siblings. Leave empty to keep the parent's own ordering.

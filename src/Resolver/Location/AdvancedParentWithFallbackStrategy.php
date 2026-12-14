@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
+
+use Pimcore\Model\Element\ElementInterface;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
+use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
+
+/**
+ * AdvancedParentStrategy that also falls back when the row has no value for a placeholder of the
+ * path: the column is missing or empty. The fallback folder is created if needed.
+ */
+#[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'advancedParentWithFallback'])]
+class AdvancedParentWithFallbackStrategy extends AbstractAdvancedParentStrategy
+{
+    public function updateParent(ElementInterface $element, array $inputData): ElementInterface
+    {
+        if (AdvancedPathBuilder::hasValuesForPlaceholders($inputData, $this->advancedParent)) {
+            return parent::updateParent($element, $inputData);
+        }
+
+        $fallbackParent = $this->fallbackPath ? $this->loadOrCreateFolder($this->fallbackPath) : null;
+
+        return $fallbackParent ? $element->setParent($fallbackParent) : $element;
+    }
+}
