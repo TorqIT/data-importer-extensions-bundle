@@ -1,14 +1,9 @@
 import React from "react";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 import { Form, FormKit, Input, Select, Switch } from "@pimcore/studio-ui-bundle/components";
 import { type LocationGroup, locationSettingsPath } from "../../../common/consts/resolver-settings-paths";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
 import { useClassAttributes } from "./useClassAttributes";
-
-const FIND_STRATEGY_OPTIONS = [
-    { value: "id", label: "ID" },
-    { value: "path", label: "Path" },
-    { value: "attribute", label: "Attribute" },
-];
 
 function filterByLabel(input: string, option?: { label?: unknown }): boolean {
     return String(option?.label ?? "")
@@ -27,6 +22,12 @@ export function FindParentWithAdvancedFallbackResolverSettings({
     isLoadingClasses,
     languageOptions = [],
 }: FindParentWithAdvancedFallbackResolverSettingsProps): React.JSX.Element {
+    const { t } = useTranslation();
+    const findStrategyOptions = [
+        { value: "id", label: t("data-importer-extensions.resolver.location-strategy.find-strategy.id") },
+        { value: "path", label: t("data-importer-extensions.resolver.location-strategy.find-strategy.path") },
+        { value: "attribute", label: t("data-importer-extensions.resolver.location-strategy.find-strategy.attribute") },
+    ];
     const path = locationSettingsPath(group);
     const findStrategy = Form.useWatch([...path, "findStrategy"]) as string | undefined;
     const attributeClassId = Form.useWatch([...path, "attributeDataObjectClassId"]) as string | undefined;
@@ -37,19 +38,19 @@ export function FindParentWithAdvancedFallbackResolverSettings({
     return (
       <FormKit.Panel>
         <Form.Item
-          label="Find Strategy"
+          label={ t("data-importer-extensions.resolver.location-strategy.find-strategy") }
           name={ [...path, "findStrategy"] }
         >
           <Select
             filterOption={ filterByLabel }
-            options={ FIND_STRATEGY_OPTIONS }
+            options={ findStrategyOptions }
             showSearch
           />
         </Form.Item>
         { findStrategy === "attribute" && (
           <>
             <Form.Item
-              label="Attribute Class"
+              label={ t("data-importer-extensions.resolver.location-strategy.attribute-class") }
               name={ [...path, "attributeDataObjectClassId"] }
             >
               <Select
@@ -60,7 +61,7 @@ export function FindParentWithAdvancedFallbackResolverSettings({
               />
             </Form.Item>
             <Form.Item
-              label="Attribute Name"
+              label={ t("data-importer-extensions.resolver.location-strategy.attribute-name") }
               name={ [...path, "attributeName"] }
             >
               <Select
@@ -72,7 +73,7 @@ export function FindParentWithAdvancedFallbackResolverSettings({
             </Form.Item>
             { attributeIsLocalized && (
               <Form.Item
-                label="Attribute Language"
+                label={ t("data-importer-extensions.resolver.location-strategy.attribute-language") }
                 name={ [...path, "attributeLanguage"] }
               >
                 <Select
@@ -85,7 +86,7 @@ export function FindParentWithAdvancedFallbackResolverSettings({
           </>
         ) }
         <Form.Item
-          label="Data Source Index"
+          label={ t("data-importer-extensions.resolver.location-strategy.data-source-index") }
           name={ [...path, "dataSourceIndex"] }
         >
           <Select
@@ -95,17 +96,17 @@ export function FindParentWithAdvancedFallbackResolverSettings({
           />
         </Form.Item>
         <Form.Item
-          extra="Folder used when the parent is not found. Dynamic path expression built from input data; a slash inside a value starts a new folder level."
-          label="Advanced Fallback Parent"
+          extra={ t("data-importer-extensions.resolver.location-strategy.advanced-fallback-parent.help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.advanced-fallback-parent") }
           name={ [...path, "advancedFallbackParent"] }
           required
-          rules={ [{ required: true, message: "Advanced fallback parent is required." }] }
+          rules={ [{ required: true, message: t("data-importer-extensions.resolver.location-strategy.advanced-fallback-parent.required") }] }
         >
           <Input />
         </Form.Item>
         <Form.Item
-          extra="Used if the advanced fallback parent cannot be resolved"
-          label="Fallback Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.fallback-path.advanced-fallback-help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.fallback-path") }
           name={ [...path, "fallbackPath"] }
         >
           <Input />
@@ -115,7 +116,7 @@ export function FindParentWithAdvancedFallbackResolverSettings({
           valuePropName="checked"
         >
           <Switch
-            labelRight="Create as variant"
+            labelRight={ t("data-importer-extensions.resolver.location-strategy.as-variant") }
             size="small"
           />
         </Form.Item>

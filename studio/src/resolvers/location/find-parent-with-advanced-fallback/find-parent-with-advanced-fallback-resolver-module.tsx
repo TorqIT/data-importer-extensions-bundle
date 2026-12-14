@@ -11,7 +11,7 @@ export const FindParentWithAdvancedFallbackResolverModule: AbstractModule = {
             getResolverRegistry(container).registerDynamicType({
                 id: `${group}.findParentWithAdvancedFallback`,
                 type: "findParentWithAdvancedFallback",
-                label: "Find Parent (Advanced Fallback)",
+                label: "data-importer-extensions.resolver.location-strategy.findParentWithAdvancedFallback",
                 group,
                 renderSettings(props: DynamicTypeResolverRenderProps) {
                     return (

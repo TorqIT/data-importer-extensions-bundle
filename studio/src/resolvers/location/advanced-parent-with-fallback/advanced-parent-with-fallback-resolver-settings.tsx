@@ -1,5 +1,6 @@
 import React from "react";
 import { Input } from "antd";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 import { Form, FormKit } from "@pimcore/studio-ui-bundle/components";
 import { type LocationGroup, locationSettingsPath } from "../../../common/consts/resolver-settings-paths";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
@@ -9,22 +10,23 @@ interface AdvancedParentWithFallbackResolverSettingsProps extends DynamicTypeRes
 }
 
 export function AdvancedParentWithFallbackResolverSettings({ group }: AdvancedParentWithFallbackResolverSettingsProps): React.JSX.Element {
+    const { t } = useTranslation();
     const path = locationSettingsPath(group);
 
     return (
       <FormKit.Panel>
         <Form.Item
-          extra="Dynamic path expression built from input data"
-          label="Advanced Parent Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.advanced-parent.help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.advanced-parent") }
           name={ [...path, "advancedParent"] }
           required
-          rules={ [{ required: true, message: "Advanced parent path is required." }] }
+          rules={ [{ required: true, message: t("data-importer-extensions.resolver.location-strategy.advanced-parent.required") }] }
         >
           <Input />
         </Form.Item>
         <Form.Item
-          extra="Used if the parent path cannot be built or resolved. Created if it does not exist."
-          label="Fallback Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.fallback-path.missing-value-help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.fallback-path") }
           name={ [...path, "fallbackPath"] }
         >
           <Input />

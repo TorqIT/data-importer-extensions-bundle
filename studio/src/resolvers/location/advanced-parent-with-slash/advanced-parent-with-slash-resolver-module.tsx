@@ -11,7 +11,7 @@ export const AdvancedParentWithSlashResolverModule: AbstractModule = {
             getResolverRegistry(container).registerDynamicType({
                 id: `${group}.advancedParentWithSlash`,
                 type: "advancedParentWithSlash",
-                label: "Advanced Parent With Slash",
+                label: "data-importer-extensions.resolver.location-strategy.advancedParentWithSlash",
                 group,
                 renderSettings(props: DynamicTypeResolverRenderProps) {
                     return (

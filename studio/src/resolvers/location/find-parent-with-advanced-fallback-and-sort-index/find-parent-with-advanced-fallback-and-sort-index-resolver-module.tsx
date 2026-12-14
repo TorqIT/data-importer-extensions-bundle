@@ -11,7 +11,7 @@ export const FindParentWithAdvancedFallbackAndSortIndexResolverModule: AbstractM
             getResolverRegistry(container).registerDynamicType({
                 id: `${group}.findParentWithAdvancedFallbackAndSortIndex`,
                 type: "findParentWithAdvancedFallbackAndSortIndex",
-                label: "Find Parent (Advanced Fallback + Sort Index)",
+                label: "data-importer-extensions.resolver.location-strategy.findParentWithAdvancedFallbackAndSortIndex",
                 group,
                 renderSettings(props: DynamicTypeResolverRenderProps) {
                     return (

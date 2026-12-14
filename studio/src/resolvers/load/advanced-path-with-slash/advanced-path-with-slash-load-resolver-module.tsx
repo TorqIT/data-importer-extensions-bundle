@@ -9,7 +9,7 @@ export const AdvancedPathWithSlashLoadResolverModule: AbstractModule = {
         getResolverRegistry(container).registerDynamicType({
             id: "loading.advancedPathWithSlash",
             type: "advancedPathWithSlash",
-            label: "Advanced Path With Slash",
+            label: "data-importer-extensions.resolver.loading-strategy.advancedPathWithSlash",
             group: "loading",
             renderSettings(props: DynamicTypeResolverRenderProps) {
                 return <AdvancedPathWithSlashLoadResolverSettings { ...props } />;

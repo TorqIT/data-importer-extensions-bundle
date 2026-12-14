@@ -1,5 +1,6 @@
 import React from "react";
 import { Input } from "antd";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 import { Form, FormKit } from "@pimcore/studio-ui-bundle/components";
 import { type LocationGroup, locationSettingsPath } from "../../../common/consts/resolver-settings-paths";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
@@ -9,22 +10,23 @@ interface AdvancedParentWithSlashResolverSettingsProps extends DynamicTypeResolv
 }
 
 export function AdvancedParentWithSlashResolverSettings({ group }: AdvancedParentWithSlashResolverSettingsProps): React.JSX.Element {
+    const { t } = useTranslation();
     const path = locationSettingsPath(group);
 
     return (
       <FormKit.Panel>
         <Form.Item
-          extra="Dynamic path expression built from input data. A slash inside a value starts a new folder level."
-          label="Advanced Parent Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.advanced-parent-with-slash.help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.advanced-parent") }
           name={ [...path, "advancedParent"] }
           required
-          rules={ [{ required: true, message: "Advanced parent path is required." }] }
+          rules={ [{ required: true, message: t("data-importer-extensions.resolver.location-strategy.advanced-parent.required") }] }
         >
           <Input />
         </Form.Item>
         <Form.Item
-          extra="Used if the computed parent path cannot be resolved"
-          label="Fallback Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.fallback-path.unresolved-help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.fallback-path") }
           name={ [...path, "fallbackPath"] }
         >
           <Input />

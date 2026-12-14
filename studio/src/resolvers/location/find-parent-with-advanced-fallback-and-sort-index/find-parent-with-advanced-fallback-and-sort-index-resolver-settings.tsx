@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 import { Form, FormKit, Select } from "@pimcore/studio-ui-bundle/components";
 import { type LocationGroup, locationSettingsPath } from "../../../common/consts/resolver-settings-paths";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
@@ -17,13 +18,15 @@ interface FindParentWithAdvancedFallbackAndSortIndexResolverSettingsProps extend
 export function FindParentWithAdvancedFallbackAndSortIndexResolverSettings(
     props: FindParentWithAdvancedFallbackAndSortIndexResolverSettingsProps,
 ): React.JSX.Element {
+    const { t } = useTranslation();
+
     return (
       <>
         <FindParentWithAdvancedFallbackResolverSettings { ...props } />
         <FormKit.Panel>
           <Form.Item
-            extra="Column holding the element's position among its siblings. Leave empty to keep the parent's own ordering."
-            label="Sort Index Data Source Index"
+            extra={ t("data-importer-extensions.resolver.location-strategy.sort-index-data-source-index.help") }
+            label={ t("data-importer-extensions.resolver.location-strategy.sort-index-data-source-index") }
             name={ [...locationSettingsPath(props.group), "sortIndexDataSourceIndex"] }
           >
             <Select
