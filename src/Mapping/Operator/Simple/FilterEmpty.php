@@ -19,7 +19,10 @@ class FilterEmpty extends AbstractOperator
             return null;
         }
 
-        return array_values(array_filter($inputData));
+        return array_values(array_filter(
+            $inputData,
+            static fn (mixed $value): bool => $value !== null && $value !== '' && $value !== []
+        ));
     }
 
     public function evaluateReturnType(string $inputType, ?int $index = null): string

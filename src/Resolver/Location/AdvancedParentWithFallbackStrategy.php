@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
 
-use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Service;
 use Pimcore\Model\Element\ElementInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Throwable;
@@ -22,13 +20,9 @@ class AdvancedParentWithFallbackStrategy extends AbstractAdvancedParentStrategy
         try {
             $this->buildParentPath($inputData);
         } catch (Throwable) {
-            if (!$this->fallbackPath) {
-                return $element;
-            }
+            $fallbackParent = $this->fallbackPath ? $this->loadOrCreateFolder($this->fallbackPath) : null;
 
-            return $element->setParent(
-                DataObject::getByPath($this->fallbackPath) ?? Service::createFolderByPath($this->fallbackPath)
-            );
+            return $fallbackParent ? $element->setParent($fallbackParent) : $element;
         }
 
         return parent::updateParent($element, $inputData);

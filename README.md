@@ -222,7 +222,7 @@ This allows you to do string replaces using [preg_replace](https://www.php.net/m
 
 ### Filter Empty
 
-Removes the empty values (`null`, `''`, `0`, `false`, `[]`) from an array and re-indexes it. Returns nothing when the input is not an array.
+Removes the empty values (`null`, `''`, `[]`) from an array and re-indexes it. `0` and `'0'` are kept. Returns nothing when the input is not an array.
 
 ### Index At
 

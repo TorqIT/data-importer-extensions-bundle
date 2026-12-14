@@ -8,6 +8,7 @@ use Exception;
 use Pimcore\Model\DataObject;
 use Pimcore\Model\DataObject\Service;
 use Pimcore\Model\Element\ElementInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Lock\LockFactory;
 
 /**
@@ -19,7 +20,11 @@ trait CreatesParentFolderTrait
      * Loads the object at $path, creating it as a folder when it does not exist. The lock keeps
      * parallel import workers from creating the same folder twice.
      */
-    private function loadOrCreateParent(LockFactory $lockFactory, string $lockPrefix, string $path): ?ElementInterface
+    private function loadOrCreateParent(LockFactory $lockFactory,
+        string $lockPrefix,
+        string $path,
+        ?LoggerInterface $logger = null
+    ): ?ElementInterface
     {
         if ($path === '') {
             return null;
@@ -34,7 +39,11 @@ trait CreatesParentFolderTrait
         if ($lock->acquire(true)) {
             try {
                 Service::createFolderByPath($path);
-            } catch (Exception) {
+            } catch (Exception $e) {
+                $logger?->error(
+                    sprintf("Could not create parent folder '%s': %s", $path, $e->getMessage()),
+                    ['exception' => $e]
+                );
             } finally {
                 $lock->release();
             }
