@@ -3,7 +3,7 @@ import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 import { Form, FormKit, Input, Select, Switch } from "@pimcore/studio-ui-bundle/components";
 import { type LocationGroup, locationSettingsPath } from "../../../common/consts/resolver-settings-paths";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
-import { useClassAttributes } from "./useClassAttributes";
+import { useClassAttributes } from "../../../common/hooks/useClassAttributes";
 
 function filterByLabel(input: string, option?: { label?: unknown }): boolean {
     return String(option?.label ?? "")

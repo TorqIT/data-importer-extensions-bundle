@@ -9,9 +9,11 @@ use Pimcore\Bundle\DataImporterBundle\PimcoreDataImporterBundle;
 use Pimcore\Model\DataObject;
 use Pimcore\Model\DataObject\ClassDefinition;
 use Pimcore\Model\DataObject\Service;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Throwable;
 use TorqIT\DataImporterExtensionsBundle\Override\CustomLoadDataObject;
 
+#[AutoconfigureTag(name: 'pimcore.datahub.data_importer.operator', attributes: ['type' => 'loadOrCreateDataObject'])]
 class LoadOrCreateDataObject extends CustomLoadDataObject
 {
     protected bool $createIfNotFound = false;

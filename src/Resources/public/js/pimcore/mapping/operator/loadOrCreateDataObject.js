@@ -1,9 +1,9 @@
-(function () {
-    const originalGetFormItems = pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadDataObject.prototype.getFormItems;
-
-    pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadDataObject.addMethods({
+pimcore.registerNS("pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadOrCreateDataObject");
+pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadOrCreateDataObject = Class.create(
+    pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadDataObject, {
+        type: "loadOrCreateDataObject",
         getFormItems: function () {
-            const parentItems = originalGetFormItems.call(this);
+            const parentItems = pimcore.plugin.pimcoreDataImporterBundle.configuration.components.mapping.operator.loadDataObject.prototype.getFormItems.call(this);
 
             this.data.settings = this.data.settings || {};
 
@@ -131,5 +131,5 @@
 
             return parentItems;
         }
-    });
-})();
+    }
+);

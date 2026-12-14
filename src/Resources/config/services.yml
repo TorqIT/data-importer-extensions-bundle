@@ -47,9 +47,3 @@ services:
         class: TorqIT\DataImporterExtensionsBundle\Mapping\Operator\Factory\QuantityValueArray
         tags:
             - { name: "pimcore.datahub.data_importer.operator", type: "quantityValueArray" }
-
-    # Noting that any services which type-hint the Pimcore\...\LoadDataObject service will throw TypeError because of the broken inheritance chain
-    Pimcore\Bundle\DataImporterBundle\Mapping\Operator\Simple\LoadDataObject:
-        class: TorqIT\DataImporterExtensionsBundle\Mapping\Operator\Simple\LoadOrCreateDataObject
-        tags:
-            - { name: "pimcore.datahub.data_importer.operator", type: "loadDataObject" }
