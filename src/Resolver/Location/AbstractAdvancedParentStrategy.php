@@ -19,8 +19,6 @@ abstract class AbstractAdvancedParentStrategy implements LocationStrategyInterfa
     use CreatesParentFolderTrait;
     use LoggerAwareTrait;
 
-    private const string LOCK_PREFIX = 'data-importer-extensions-advanced-parent-';
-
     protected string $advancedParent;
     protected ?string $fallbackPath = null;
 
@@ -59,7 +57,7 @@ abstract class AbstractAdvancedParentStrategy implements LocationStrategyInterfa
 
     protected function loadOrCreateFolder(string $path): ?ElementInterface
     {
-        return $this->loadOrCreateParent($this->lockFactory, self::LOCK_PREFIX, $path, $this->logger);
+        return $this->loadOrCreateParent($this->lockFactory, $path, $this->logger);
     }
 
     protected function buildParentPath(array $inputData): string

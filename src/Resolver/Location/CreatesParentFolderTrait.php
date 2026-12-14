@@ -16,16 +16,17 @@ use Symfony\Component\Lock\LockFactory;
  */
 trait CreatesParentFolderTrait
 {
+    private const string PARENT_FOLDER_LOCK_PREFIX = 'data-importer-extensions-parent-folder-';
+
     /**
      * Loads the object at $path, creating it as a folder when it does not exist. The lock keeps
-     * parallel import workers from creating the same folder twice.
+     * parallel import workers from creating the same folder twice, whichever strategy they run.
      */
-    private function loadOrCreateParent(LockFactory $lockFactory,
-        string $lockPrefix,
+    private function loadOrCreateParent(
+        LockFactory $lockFactory,
         string $path,
         ?LoggerInterface $logger = null
-    ): ?ElementInterface
-    {
+    ): ?ElementInterface {
         if ($path === '') {
             return null;
         }
@@ -35,7 +36,7 @@ trait CreatesParentFolderTrait
             return $parent;
         }
 
-        $lock = $lockFactory->createLock($lockPrefix . $path);
+        $lock = $lockFactory->createLock(self::PARENT_FOLDER_LOCK_PREFIX . $path);
         if ($lock->acquire(true)) {
             try {
                 Service::createFolderByPath($path);

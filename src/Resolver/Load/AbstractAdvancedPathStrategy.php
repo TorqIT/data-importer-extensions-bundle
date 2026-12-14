@@ -36,8 +36,9 @@ abstract class AbstractAdvancedPathStrategy extends AbstractLoad
 
     public function loadFullIdentifierList(): array
     {
-        $sql = sprintf('SELECT CONCAT(`o_path`, `o_key`) FROM object_%s', $this->dataObjectClassId);
-        return $this->db->fetchCol($sql);
+        $sql = sprintf('SELECT CONCAT(`path`, `key`) FROM object_%s', $this->dataObjectClassId);
+
+        return $this->db->fetchFirstColumn($sql);
     }
 
     public function setSettings(array $settings): void

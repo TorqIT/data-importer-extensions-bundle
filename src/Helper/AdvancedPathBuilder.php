@@ -6,6 +6,27 @@ use Pimcore\Model\Element\Service as ElementService;
 
 class AdvancedPathBuilder{
 
+    /**
+     * Whether the row holds a value for every `$[...]` placeholder of the path. buildPath() itself
+     * does not fail on a missing key: PHP only raises a warning and the segment comes out empty.
+     */
+    public static function hasValuesForPlaceholders(array $inputData, string $path): bool
+    {
+        preg_match_all('/\$((\[[0-9A-Za-z_\-\ ]+\])+)/', $path, $matches);
+
+        foreach ($matches[1] as $keyString) {
+            $value = $inputData;
+            foreach (explode(',', str_replace(['][', '[', ']'], [',', '', ''], $keyString)) as $key) {
+                if (!is_array($value) || !array_key_exists($key, $value)) {
+                    return false;
+                }
+                $value = $value[$key];
+            }
+        }
+
+        return true;
+    }
+
     public static function buildPath(array $inputData, string $path, string $type='object'): string{
 
         // Protect content inside curly braces from being split on '/'

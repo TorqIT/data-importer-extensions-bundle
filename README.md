@@ -234,7 +234,7 @@ Replaces every non-empty value with the configured value and leaves empty values
 
 ### As HTML List
 
-Splits a string on the configured delimiter (default `|`) and returns an HTML bulleted list (`<ul><li>…</li></ul>`). Items are trimmed and HTML-escaped, and empty items are dropped. Use `\n`, `\r` or `\t` in the delimiter for a line break or tab.
+Splits a string on the configured delimiter (default `|`) and returns an HTML bulleted list (`<ul><li>…</li></ul>`). Items are trimmed and HTML-escaped, and empty items are dropped. Use `\n`, `\r` or `\t` in the delimiter for a line break or tab. When the input is an array, the items of every element go into one list.
 
 ## Element Loading
 
@@ -246,7 +246,9 @@ Using the example Excel file in the **Path** section you could load the Data Obj
 
 ### Advanced Path With Slash Strategy
 
-Works like the Advanced Path Strategy, except that a slash inside a value starts a new folder level, so one column can hold several levels of the path. With `/Products/$[0]` and a value of `Cars/GMC`, the object is loaded from `/Products/Cars/GMC`. A missing column or an empty value is skipped instead of failing. It does not support the regex operations.
+Works like the Advanced Path Strategy, except that a slash inside a value starts a new folder level, so one column can hold several levels of the path. With `/Products/$[0]` and a value of `Cars/GMC`, the object is loaded from `/Products/Cars/GMC`. It does not support the regex operations.
+
+**A missing column or an empty value is dropped from the path, not treated as an error.** With `/Products/$[0]/$[1]` and an empty `$[1]`, the path becomes `/Products/<value of 0>`, and an object of the same class at that path is loaded and updated. Use it only where the columns of the path are always filled, or filter the empty rows out first.
 
 ### Property
 
@@ -265,7 +267,7 @@ Using the example Excel file in the **Path** section you could create a Data Obj
 
 ### Advanced Parent With Slash Strategy
 
-Works like the Advanced Parent Strategy, building the path the same way as the Advanced Path With Slash Strategy above.
+Works like the Advanced Parent Strategy, building the path the same way as the Advanced Path With Slash Strategy above. Empty values are dropped here too: the element goes into the shorter path, and into the root folder when every value of a path such as `/$[0]/$[1]` is empty. Start the path with a fixed folder to avoid that.
 
 ### Advanced Parent Fallback On Error Strategy
 
@@ -273,11 +275,13 @@ Works like the Advanced Parent Strategy, and also uses the **Fallback Path** whe
 
 ### Find Parent (Advanced Fallback) Strategy
 
-Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. The static **Fallback Path** is used only if that folder cannot be resolved.
+Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. The static **Fallback Path** is used only if that folder cannot be resolved, which in practice means the built path is empty: empty values are dropped from it as described for the Advanced Path With Slash Strategy.
+
+"Not found" means the lookup returned nothing. A folder found by path or ID is used as the parent. An element placed in the fallback folder is saved as a plain object, even with **Create as variant** on.
 
 ### Find Parent (Advanced Fallback + Sort Index) Strategy
 
-Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen and the row holds a non-negative number, the element gets that index and its parent is switched to index sorting. Rows without a number are placed as usual.
+Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen, the row holds a non-negative number and the parent was found, the element gets that index and its parent is switched to index sorting in ascending order. Rows without a number, and elements placed in a fallback folder, are placed as usual.
 
 # License
 

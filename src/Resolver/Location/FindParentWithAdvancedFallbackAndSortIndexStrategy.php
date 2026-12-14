@@ -6,6 +6,8 @@ namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
 
 use Doctrine\DBAL\Connection;
 use Pimcore\Bundle\DataImporterBundle\Tool\DataObjectLoader;
+use Pimcore\Cache;
+use Pimcore\Model\DataObject;
 use Pimcore\Model\DataObject\AbstractObject;
 use Pimcore\Model\Element\ElementInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
@@ -13,9 +15,9 @@ use Symfony\Component\Lock\LockFactory;
 
 /**
  * Find Parent (Advanced Fallback) strategy that can also take the element's position among its
- * siblings from a second, optional data source column. When that column is configured and the row
- * carries a non-negative number, the element gets that index and its parent is switched to index
- * sorting. Otherwise the element is placed exactly as the base strategy does.
+ * siblings from a second, optional data source column. When that column is configured, the row
+ * carries a non-negative number and the parent lookup found the parent, the element gets that
+ * index and the parent is switched to index sorting. Fallback folders keep their own sorting.
  */
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'findParentWithAdvancedFallbackAndSortIndex'])]
 class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindParentWithAdvancedFallbackStrategy
@@ -35,9 +37,9 @@ class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindPar
         parent::setSettings($settings);
     }
 
-    public function updateParent(ElementInterface $element, array $inputData): ElementInterface
+    protected function placeUnderFoundParent(ElementInterface $element, DataObject $parent, array $inputData): ElementInterface
     {
-        $element = parent::updateParent($element, $inputData);
+        $element = parent::placeUnderFoundParent($element, $parent, $inputData);
 
         if ($this->sortIndexDataSourceIndex === null) {
             return $element;
@@ -50,8 +52,7 @@ class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindPar
 
         $element->setIndex((int) $sortIndex);
 
-        $parent = $element->getParent();
-        if ($parent instanceof AbstractObject && $parent->getChildrenSortBy() !== AbstractObject::OBJECT_CHILDREN_SORT_BY_INDEX) {
+        if ($parent->getChildrenSortBy() !== AbstractObject::OBJECT_CHILDREN_SORT_BY_INDEX) {
             $this->switchParentToIndexSort($parent);
         }
 
@@ -59,9 +60,10 @@ class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindPar
     }
 
     /**
-     * Written with SQL rather than a parent save: the importer runs rows in parallel and a save per
-     * child would race the parent's own import and create a version each time. The in-memory parent
-     * is updated too so listeners on the child's save see index mode.
+     * Written with SQL rather than a parent save: a save per child would create a parent version
+     * for every row. The cached parent is dropped so other processes read the new sort mode, and the
+     * in-memory parent is updated so listeners on the child's save see it too. A parent imported in
+     * the same run can still save its old sort mode back; the next child row sets it again.
      */
     private function switchParentToIndexSort(AbstractObject $parent): void
     {
@@ -69,6 +71,7 @@ class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindPar
             'UPDATE objects SET childrenSortBy = ?, childrenSortOrder = ? WHERE id = ?',
             [AbstractObject::OBJECT_CHILDREN_SORT_BY_INDEX, AbstractObject::OBJECT_CHILDREN_SORT_ORDER_DEFAULT, $parent->getId()]
         );
+        Cache::remove('object_' . $parent->getId());
         $parent->setChildrenSortBy(AbstractObject::OBJECT_CHILDREN_SORT_BY_INDEX);
         $parent->setChildrenSortOrder(AbstractObject::OBJECT_CHILDREN_SORT_ORDER_DEFAULT);
     }

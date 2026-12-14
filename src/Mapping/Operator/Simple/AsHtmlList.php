@@ -28,18 +28,19 @@ class AsHtmlList extends AbstractOperator
      */
     public function process($inputData, bool $dryRun = false)
     {
-        if (is_array($inputData)) {
-            $inputData = reset($inputData);
-        }
+        $items = [];
+        foreach (is_array($inputData) ? $inputData : [$inputData] as $value) {
+            if (!is_scalar($value)) {
+                continue;
+            }
 
-        if (!is_scalar($inputData)) {
-            return null;
+            foreach (explode($this->delimiter, (string) $value) as $item) {
+                $item = trim($item);
+                if ($item !== '') {
+                    $items[] = $item;
+                }
+            }
         }
-
-        $items = array_filter(
-            array_map('trim', explode($this->delimiter, (string) $inputData)),
-            static fn (string $item): bool => $item !== ''
-        );
 
         if ($items === []) {
             return null;

@@ -6,7 +6,7 @@ namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
 
 use Pimcore\Model\Element\ElementInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
-use Throwable;
+use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
 
 /**
  * AdvancedParentStrategy that also falls back when the path cannot be built from the row, for
@@ -17,14 +17,12 @@ class AdvancedParentWithFallbackStrategy extends AbstractAdvancedParentStrategy
 {
     public function updateParent(ElementInterface $element, array $inputData): ElementInterface
     {
-        try {
-            $this->buildParentPath($inputData);
-        } catch (Throwable) {
-            $fallbackParent = $this->fallbackPath ? $this->loadOrCreateFolder($this->fallbackPath) : null;
-
-            return $fallbackParent ? $element->setParent($fallbackParent) : $element;
+        if (AdvancedPathBuilder::hasValuesForPlaceholders($inputData, $this->advancedParent)) {
+            return parent::updateParent($element, $inputData);
         }
 
-        return parent::updateParent($element, $inputData);
+        $fallbackParent = $this->fallbackPath ? $this->loadOrCreateFolder($this->fallbackPath) : null;
+
+        return $fallbackParent ? $element->setParent($fallbackParent) : $element;
     }
 }

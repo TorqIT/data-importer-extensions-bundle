@@ -1,5 +1,15 @@
 <?php
 
+/**
+ * This source file is available under the terms of the
+ * Pimcore Open Core License (POCL)
+ * Full copyright and license information is available in
+ * LICENSE.md which is distributed with this source code.
+ *
+ *  @copyright  Copyright (c) Pimcore GmbH (https://www.pimcore.com)
+ *  @license    Pimcore Open Core License (POCL)
+ */
+
 namespace TorqIT\DataImporterExtensionsBundle\Override;
 
 use Exception;
@@ -12,7 +22,8 @@ use Pimcore\Model\DataObject\AbstractObject;
 use Pimcore\Model\DataObject\ClassDefinition;
 use Pimcore\Model\Element\ElementInterface;
 
-// Copy of Pimcore\Bundle\DataImporterBundle\Resolver\Location\FindParentStrategy
+// Copy of Pimcore\Bundle\DataImporterBundle\Resolver\Location\FindParentStrategy, with the parent lookup and the
+// parent assignment split out of updateParent() so subclasses can branch on whether a parent was found.
 class CustomFindParentStrategy implements LocationStrategyInterface
 {
     protected const FIND_BY_ID = 'id';
@@ -75,6 +86,20 @@ class CustomFindParentStrategy implements LocationStrategyInterface
 
     public function updateParent(ElementInterface $element, array $inputData): ElementInterface
     {
+        $newParent = $this->findParent($inputData);
+
+        if (!($newParent instanceof DataObject) && $this->fallbackPath) {
+            $newParent = DataObject::getByPath($this->fallbackPath);
+        }
+
+        return $newParent ? $this->applyParent($element, $newParent) : $element;
+    }
+
+    /**
+     * @throws InvalidConfigurationException
+     */
+    protected function findParent(array $inputData): ?DataObject
+    {
         $newParent = null;
 
         $identifier = $inputData[$this->dataSourceIndex] ?? null;
@@ -107,29 +132,29 @@ class CustomFindParentStrategy implements LocationStrategyInterface
             }
         }
 
-        if (!($newParent instanceof DataObject) && $this->fallbackPath) {
-            $newParent = DataObject::getByPath($this->fallbackPath);
+        return $newParent instanceof DataObject ? $newParent : null;
+    }
+
+    /**
+     * @throws InvalidInputException
+     */
+    protected function applyParent(ElementInterface $element, DataObject | ElementInterface $newParent): ElementInterface
+    {
+        if (
+            $newParent->getType() === AbstractObject::OBJECT_TYPE_VARIANT &&
+            (
+                $element->getType() !== AbstractObject::OBJECT_TYPE_VARIANT ||
+                $element::class !== $newParent::class
+            )
+        ) {
+            throw new InvalidInputException(
+                "An element can only have a variant as a parent if it's a variant itself and of the same class."
+            );
         }
 
-        if ($newParent) {
-            if (
-                $newParent->getType() === AbstractObject::OBJECT_TYPE_VARIANT &&
-                (
-                    $element->getType() !== AbstractObject::OBJECT_TYPE_VARIANT ||
-                    $element::class !== $newParent::class
-                )
-            ) {
-                throw new InvalidInputException(
-                    "An element can only have a variant as a parent if it's a variant itself and of the same class."
-                );
-            }
+        $this->setElementType($element, $newParent);
 
-            $this->setElementType($element, $newParent);
-
-            return $element->setParent($newParent);
-        }
-
-        return $element;
+        return $element->setParent($newParent);
     }
 
     /**
