@@ -9,7 +9,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use TorqIT\DataImporterExtensionsBundle\Helper\PathWithSlashBuilder;
 
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.load', attributes: ['type' => 'advancedPathWithSlash'])]
-class AdvancedPathWithSlashStrategy extends AdvancedPathStrategy
+class AdvancedPathWithSlashStrategy extends AbstractAdvancedPathStrategy
 {
     public function setSettings(array $settings): void
     {

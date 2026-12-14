@@ -15,7 +15,7 @@ use Throwable;
  * example when a placeholder's column is missing. The fallback folder is created if needed.
  */
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'advancedParentWithFallback'])]
-class AdvancedParentWithFallbackStrategy extends AdvancedParentStrategy
+class AdvancedParentWithFallbackStrategy extends AbstractAdvancedParentStrategy
 {
     public function updateParent(ElementInterface $element, array $inputData): ElementInterface
     {

@@ -8,7 +8,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use TorqIT\DataImporterExtensionsBundle\Helper\PathWithSlashBuilder;
 
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'advancedParentWithSlash'])]
-class AdvancedParentWithSlashStrategy extends AdvancedParentStrategy
+class AdvancedParentWithSlashStrategy extends AbstractAdvancedParentStrategy
 {
     protected function buildParentPath(array $inputData): string
     {

@@ -1,0 +1,61 @@
+<?php
+
+
+
+namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
+
+use Pimcore\Bundle\DataImporterBundle\Exception\InvalidConfigurationException;
+use Pimcore\Bundle\DataImporterBundle\Resolver\Location\LocationStrategyInterface;
+use Pimcore\Bundle\DataImporterBundle\Tool\DataObjectLoader;
+use Pimcore\Model\DataObject;
+use Pimcore\Model\Element\ElementInterface;
+use Symfony\Component\Lock\LockFactory;
+use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
+
+abstract class AbstractAdvancedParentStrategy implements LocationStrategyInterface
+{
+    use CreatesParentFolderTrait;
+
+    private const string LOCK_PREFIX = 'data-importer-extensions-advanced-parent-';
+
+    protected string $advancedParent;
+    protected ?string $fallbackPath = null;
+
+    public function __construct(
+        protected DataObjectLoader $dataObjectLoader,
+        private LockFactory $lockFactory
+    )
+    {
+    }
+
+    public function setSettings(array $settings): void
+    {
+        if (empty($settings['advancedParent'])) {
+            throw new InvalidConfigurationException('No advanced parent');
+        }
+
+        $this->advancedParent = $settings['advancedParent'];
+        $this->fallbackPath = $settings['fallbackPath'] ?? null;
+    }
+
+    public function updateParent(ElementInterface $element, array $inputData): ElementInterface
+    {
+        $path = $this->buildParentPath($inputData);
+        $newParent = $this->loadOrCreateParent($this->lockFactory, self::LOCK_PREFIX, $path);
+
+        if (!$newParent && $this->fallbackPath) {
+            $newParent = DataObject::getByPath($this->fallbackPath);
+        }
+
+        if ($newParent) {
+            return $element->setParent($newParent);
+        }
+
+        return $element;
+    }
+
+    protected function buildParentPath(array $inputData): string
+    {
+        return AdvancedPathBuilder::buildPath($inputData, $this->advancedParent);
+    }
+}
