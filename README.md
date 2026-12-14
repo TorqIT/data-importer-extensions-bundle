@@ -220,6 +220,22 @@ This allows you to apply addition, subtraction, multiplication, or division with
 
 This allows you to do string replaces using [preg_replace](https://www.php.net/manual/en/function.preg-replace.php)
 
+### Filter Empty
+
+Removes the empty values (`null`, `''`, `0`, `false`, `[]`) from an array and re-indexes it. Returns nothing when the input is not an array.
+
+### Index At
+
+Returns the element at the configured index or key of an array, for example `0` for the first element or `sku` for a named key.
+
+### If Not Empty
+
+Replaces every non-empty value with the configured value and leaves empty values untouched. Useful to turn "has a value" into a flag or a fixed option.
+
+### As HTML List
+
+Splits a string on the configured delimiter (default `|`) and returns an HTML bulleted list (`<ul><li>…</li></ul>`). Items are trimmed and HTML-escaped, and empty items are dropped. Use `\n`, `\r` or `\t` in the delimiter for a line break or tab.
+
 ## Element Loading
 
 ### Advanced Path Strategy
@@ -227,6 +243,10 @@ This allows you to do string replaces using [preg_replace](https://www.php.net/m
 This allows loading objects using the **Path** syntax described earlier in this ReadMe.
 
 Using the example Excel file in the **Path** section you could load the Data Object at `/Products/Cars/GMC/Sierra/2015` using Path Syntax `/Products/Cars/$[1]/$[2]/$[0]`. 
+
+### Advanced Path With Slash Strategy
+
+Works like the Advanced Path Strategy, except that a slash inside a value starts a new folder level, so one column can hold several levels of the path. With `/Products/$[0]` and a value of `Cars/GMC`, the object is loaded from `/Products/Cars/GMC`. A missing column or an empty value is skipped instead of failing. It does not support the regex operations.
 
 ### Property
 
@@ -242,6 +262,18 @@ This allows a data object to be loaded based on the value of a property stored o
 This allows locating objects using the **Path** syntax described earlier in this ReadMe.
 
 Using the example Excel file in the **Path** section you could create a Data Object with parent `/Products/Cars/GMC/Sierra/2015` using Path Syntax `/Products/Cars/$[1]/$[2]/$[0]`. 
+
+### Advanced Parent With Slash Strategy
+
+Works like the Advanced Parent Strategy, building the path the same way as the Advanced Path With Slash Strategy above.
+
+### Advanced Parent Fallback On Error Strategy
+
+Works like the Advanced Parent Strategy, and also uses the **Fallback Path** when the path cannot be built from the row (for example when a column in the path is missing). The fallback folder is created if it does not exist.
+
+### Find Parent (Advanced Fallback) Strategy
+
+Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. The static **Fallback Path** is used only if that folder cannot be resolved.
 
 # License
 

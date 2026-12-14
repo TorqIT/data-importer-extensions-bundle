@@ -13,13 +13,18 @@ use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.load', attributes: ['type' => 'advancedPath'])]
 class AdvancedPathStrategy extends AbstractLoad
 {
-    private string $advancedPath;
+    protected string $advancedPath;
 
     /** @throws InvalidConfigurationException */
     public function loadElement(array $inputData): ?ElementInterface
     {
-        $path = AdvancedPathBuilder::buildPath($inputData, $this->advancedPath);
+        $path = $this->buildPath($inputData);
         return $this->dataObjectLoader->loadByPath($path, $this->getClassName());
+    }
+
+    protected function buildPath(array $inputData): string
+    {
+        return AdvancedPathBuilder::buildPath($inputData, $this->advancedPath);
     }
 
     /**

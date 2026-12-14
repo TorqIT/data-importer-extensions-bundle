@@ -4,12 +4,10 @@
 
 namespace TorqIT\DataImporterExtensionsBundle\Resolver\Location;
 
-use Exception;
 use Pimcore\Bundle\DataImporterBundle\Exception\InvalidConfigurationException;
 use Pimcore\Bundle\DataImporterBundle\Resolver\Location\LocationStrategyInterface;
 use Pimcore\Bundle\DataImporterBundle\Tool\DataObjectLoader;
 use Pimcore\Model\DataObject;
-use Pimcore\Model\DataObject\Service;
 use Pimcore\Model\Element\ElementInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\Lock\LockFactory;
@@ -18,10 +16,12 @@ use TorqIT\DataImporterExtensionsBundle\Helper\AdvancedPathBuilder;
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'advancedParent'])]
 class AdvancedParentStrategy implements LocationStrategyInterface
 {
+    use CreatesParentFolderTrait;
+
     private const string LOCK_PREFIX = 'data-importer-extensions-advanced-parent-';
 
     protected string $advancedParent;
-    protected string $fallbackPath;
+    protected ?string $fallbackPath = null;
 
     public function __construct(
         protected DataObjectLoader $dataObjectLoader,
@@ -42,21 +42,10 @@ class AdvancedParentStrategy implements LocationStrategyInterface
 
     public function updateParent(ElementInterface $element, array $inputData): ElementInterface
     {
-        $path = AdvancedPathBuilder::buildPath($inputData, $this->advancedParent);
-        $newParent = $this->dataObjectLoader->loadByPath($path);
-        if (!($newParent instanceof DataObject) && $path) {
-            $lock = $this->lockFactory->createLock($this::LOCK_PREFIX . $path);
-            if($lock->acquire(true)){
-                try{
-                    Service::createFolderByPath($path);
-                } catch (Exception) {
-                }
-                $lock->release();
-            }
-            $newParent = $this->dataObjectLoader->loadByPath($path);
-        }
+        $path = $this->buildParentPath($inputData);
+        $newParent = $this->loadOrCreateParent($this->lockFactory, self::LOCK_PREFIX, $path);
 
-        if (!($newParent instanceof DataObject) && $this->fallbackPath) {
+        if (!$newParent && $this->fallbackPath) {
             $newParent = DataObject::getByPath($this->fallbackPath);
         }
 
@@ -67,4 +56,8 @@ class AdvancedParentStrategy implements LocationStrategyInterface
         return $element;
     }
 
+    protected function buildParentPath(array $inputData): string
+    {
+        return AdvancedPathBuilder::buildPath($inputData, $this->advancedParent);
+    }
 }
