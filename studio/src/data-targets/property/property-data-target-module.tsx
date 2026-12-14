@@ -8,7 +8,7 @@ export const PropertyDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "property",
-            label: "Property",
+            label: "data-importer-extensions.data-target.property",
             supportsType() {
                 return true;
             },

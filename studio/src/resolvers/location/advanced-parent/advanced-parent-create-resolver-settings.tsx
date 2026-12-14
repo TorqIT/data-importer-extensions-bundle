@@ -2,22 +2,24 @@ import React from "react";
 import { Input } from "antd";
 import { Form, FormKit } from "@pimcore/studio-ui-bundle/components";
 import { type DynamicTypeResolverRenderProps } from "../../../common/types/DynamicTypeResolverRegistry";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 export function AdvancedParentCreateResolverSettings(_props: DynamicTypeResolverRenderProps): React.JSX.Element {
+    const { t } = useTranslation();
     return (
       <FormKit.Panel>
         <Form.Item
-          extra="Dynamic path expression built from input data"
-          label="Advanced Parent Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.advanced-parent.help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.advanced-parent") }
           name={ ["resolverConfig", "createLocationStrategy", "settings", "advancedParent"] }
           required
-          rules={ [{ required: true, message: "Advanced parent path is required." }] }
+          rules={ [{ required: true, message: t("data-importer-extensions.resolver.location-strategy.advanced-parent.required") }] }
         >
           <Input />
         </Form.Item>
         <Form.Item
-          extra="Used if the computed parent path cannot be resolved"
-          label="Fallback Path"
+          extra={ t("data-importer-extensions.resolver.location-strategy.fallback-path.unresolved-help") }
+          label={ t("data-importer-extensions.resolver.location-strategy.fallback-path") }
           name={ ["resolverConfig", "createLocationStrategy", "settings", "fallbackPath"] }
         >
           <Input />

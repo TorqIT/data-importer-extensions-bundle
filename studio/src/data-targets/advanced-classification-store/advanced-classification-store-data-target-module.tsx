@@ -8,7 +8,7 @@ export const AdvancedClassificationStoreDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "advancedClassificationStore",
-            label: "Advanced Classification Store",
+            label: "data-importer-extensions.data-target.advancedClassificationStore",
             supportsType() {
                 return true;
             },

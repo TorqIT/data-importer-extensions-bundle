@@ -1,6 +1,7 @@
 import React from "react";
 import { Form, Input } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 // TODO: Replace static input with an async Select that loads available FieldCollection types
 // via the Pimcore API (GET /api/pimcore-studio/v1/classes/field-collection-definitions or similar).
@@ -19,16 +20,20 @@ interface FieldCollectionOperatorTransformerFormProps {
 export const FieldCollectionOperatorTransformerForm = ({
     settings,
     onChange,
-}: FieldCollectionOperatorTransformerFormProps): React.JSX.Element => (
-  <TransformerSettingsLayout>
-    <Form.Item label="Field Collection Key">
-      <Input
-        onChange={ (e) => {
+}: FieldCollectionOperatorTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
+
+    return (
+      <TransformerSettingsLayout>
+        <Form.Item label={ t("data-importer-extensions.transformer.field-collection-operator.field-collection-key") }>
+          <Input
+            onChange={ (e) => {
                     onChange({ ...settings, fieldCollectionKey: e.target.value });
                 } }
-        placeholder="e.g. MyFieldCollection"
-        value={ settings.fieldCollectionKey ?? "" }
-      />
-    </Form.Item>
-  </TransformerSettingsLayout>
-);
+            placeholder={ t("data-importer-extensions.transformer.field-collection-operator.field-collection-key.placeholder") }
+            value={ settings.fieldCollectionKey ?? "" }
+          />
+        </Form.Item>
+      </TransformerSettingsLayout>
+    );
+};

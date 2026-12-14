@@ -8,7 +8,7 @@ export const ImageGalleryAppenderDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "imageGalleryAppender",
-            label: "Image Gallery Appender",
+            label: "data-importer-extensions.data-target.imageGalleryAppender",
             supportsType() {
                 return true;
             },

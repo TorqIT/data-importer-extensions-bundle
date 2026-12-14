@@ -7,7 +7,7 @@ export const BulkXlsxInterpreterModule: AbstractModule = {
     onInit() {
         getInterpreterRegistry(container).registerDynamicType({
             id: "bulkXlsx",
-            label: "Bulk XLSX",
+            label: "data-importer-extensions.interpreter.bulkXlsx",
             renderSettings() {
                 return <BulkXlsxInterpreterSettings />;
             },

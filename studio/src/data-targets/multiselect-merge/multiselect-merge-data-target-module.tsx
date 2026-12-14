@@ -8,7 +8,7 @@ export const MultiselectMergeDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "multiselectMerge",
-            label: "Multiselect Merge",
+            label: "data-importer-extensions.data-target.multiselectMerge",
             supportsType() {
                 return true;
             },

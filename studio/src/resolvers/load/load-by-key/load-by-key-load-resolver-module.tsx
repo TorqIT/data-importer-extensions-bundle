@@ -9,7 +9,7 @@ export const LoadByKeyLoadResolverModule: AbstractModule = {
         getResolverRegistry(container).registerDynamicType({
             id: "loading.loadByKey",
             type: "loadByKey",
-            label: "Load by Key",
+            label: "data-importer-extensions.resolver.loading-strategy.loadByKey",
             group: "loading",
             renderSettings(props: DynamicTypeResolverRenderProps) {
                 return <LoadByKeyLoadResolverSettings { ...props } />;

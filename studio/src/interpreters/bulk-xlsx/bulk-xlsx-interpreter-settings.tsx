@@ -1,18 +1,20 @@
 import React from "react";
 import { Input } from "antd";
 import { Form, FormKit, Switch } from "@pimcore/studio-ui-bundle/components";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 export function BulkXlsxInterpreterSettings(): React.JSX.Element {
+    const { t } = useTranslation();
     return (
       <FormKit.Panel>
         <Form.Item
-          label="Sheet Name"
+          label={ t("data-importer-extensions.interpreter.bulk-xlsx.sheet-name") }
           name={ ["interpreterConfig", "settings", "sheetName"] }
         >
           <Input placeholder="Sheet1" />
         </Form.Item>
         <Form.Item
-          label="Header Row"
+          label={ t("data-importer-extensions.interpreter.bulk-xlsx.header-row") }
           name={ ["interpreterConfig", "settings", "headerRow"] }
         >
           <Input style={ { width: 120 } } />
@@ -22,20 +24,20 @@ export function BulkXlsxInterpreterSettings(): React.JSX.Element {
           valuePropName="checked"
         >
           <Switch
-            labelRight="Save Header Name"
+            labelRight={ t("data-importer-extensions.interpreter.bulk-xlsx.save-header-name") }
             size="small"
           />
         </Form.Item>
         <Form.Item
-          extra="Comma-separated column names"
-          label="Unique Columns"
+          extra={ t("data-importer-extensions.interpreter.bulk-xlsx.unique-columns.help") }
+          label={ t("data-importer-extensions.interpreter.bulk-xlsx.unique-columns") }
           name={ ["interpreterConfig", "settings", "uniqueColumns"] }
         >
           <Input />
         </Form.Item>
         <Form.Item
-          extra="Expression to filter rows"
-          label="Row Filter"
+          extra={ t("data-importer-extensions.interpreter.bulk-xlsx.row-filter.help") }
+          label={ t("data-importer-extensions.interpreter.bulk-xlsx.row-filter") }
           name={ ["interpreterConfig", "settings", "rowFilter"] }
         >
           <Input />

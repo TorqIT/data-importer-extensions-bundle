@@ -1,6 +1,7 @@
 import React from "react";
 import { Form, Select } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 const VIDEO_TYPES = [
     { value: "youtube", label: "YouTube" },
@@ -18,16 +19,20 @@ interface AsVideoTransformerFormProps {
     onChange: (settings: AsVideoTransformerConfig) => void;
 }
 
-export const AsVideoTransformerForm = ({ settings, onChange }: AsVideoTransformerFormProps): React.JSX.Element => (
-  <TransformerSettingsLayout>
-    <Form.Item label="Video Type">
-      <Select
-        onChange={ (v) => {
+export const AsVideoTransformerForm = ({ settings, onChange }: AsVideoTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
+
+    return (
+      <TransformerSettingsLayout>
+        <Form.Item label={ t("data-importer-extensions.transformer.as-video.video-type") }>
+          <Select
+            onChange={ (v) => {
                     onChange({ ...settings, videoType: v });
                 } }
-        options={ VIDEO_TYPES }
-        value={ settings.videoType ?? "youtube" }
-      />
-    </Form.Item>
-  </TransformerSettingsLayout>
-);
+            options={ VIDEO_TYPES }
+            value={ settings.videoType ?? "youtube" }
+          />
+        </Form.Item>
+      </TransformerSettingsLayout>
+    );
+};

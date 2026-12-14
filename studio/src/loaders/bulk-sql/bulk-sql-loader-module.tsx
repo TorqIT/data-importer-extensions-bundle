@@ -7,7 +7,7 @@ export const BulkSqlLoaderModule: AbstractModule = {
     onInit() {
         getLoaderRegistry(container).registerDynamicType({
             id: "bulkSql",
-            label: "Bulk SQL",
+            label: "data-importer-extensions.loader.bulkSql",
             renderSettings() {
                 return <BulkSqlLoaderSettings />;
             },

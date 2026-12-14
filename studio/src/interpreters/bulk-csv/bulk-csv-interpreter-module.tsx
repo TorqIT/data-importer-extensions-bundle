@@ -7,7 +7,7 @@ export const BulkCsvInterpreterModule: AbstractModule = {
     onInit() {
         getInterpreterRegistry(container).registerDynamicType({
             id: "bulkCsv",
-            label: "Bulk CSV",
+            label: "data-importer-extensions.interpreter.bulkCsv",
             renderSettings() {
                 return <BulkCsvInterpreterSettings />;
             },

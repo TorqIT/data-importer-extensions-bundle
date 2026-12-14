@@ -5,7 +5,7 @@ export const FieldCollectionDataTargetModule: AbstractModule = {
     onInit() {
         getDataTargetRegistry(container).registerDynamicType({
             id: "fieldCollection",
-            label: "Field Collection",
+            label: "data-importer-extensions.data-target.fieldCollection",
             supportsType() {
                 return true;
             },

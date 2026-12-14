@@ -1,13 +1,14 @@
 import React from "react";
 import { Checkbox, Form, Input, Select } from "@pimcore/studio-ui-bundle/components";
 import { TransformerSettingsLayout } from "../../common/components/transformer-settings-layout";
+import { useTranslation } from "@pimcore/studio-ui-bundle/app";
 
 // Overrides core quantityValueArray (no-settings) with unit configuration.
 // TODO: staticUnitSelect should be an async Select loaded from the Pimcore units API.
 
 const UNIT_SOURCE_OPTIONS = [
-    { value: "id", label: "Unit ID" },
-    { value: "abbreviation", label: "Abbreviation" },
+    { value: "id", label: "data-importer-extensions.transformer.quantity-value-array.unit-id" },
+    { value: "abbreviation", label: "data-importer-extensions.transformer.quantity-value-array.abbreviation" },
 ];
 
 interface QuantityValueArrayTransformerConfig {
@@ -25,6 +26,7 @@ export const QuantityValueArrayTransformerForm = ({
     settings,
     onChange,
 }: QuantityValueArrayTransformerFormProps): React.JSX.Element => {
+    const { t } = useTranslation();
     const update = (key: string, value: any): void => {
         onChange({ ...settings, [key]: value });
     };
@@ -33,26 +35,26 @@ export const QuantityValueArrayTransformerForm = ({
       <TransformerSettingsLayout>
         <Form.Item
           extra="TODO: replace with async unit picker from Pimcore API"
-          label="Static Unit (ID)"
+          label={ t("data-importer-extensions.transformer.quantity-value-array.static-unit-id") }
         >
           <Input
             onChange={ (e) => {
                         update("staticUnitSelect", e.target.value || null);
                     } }
-            placeholder="Leave empty to use source column"
+            placeholder={ t("data-importer-extensions.transformer.quantity-value-array.static-unit-id.placeholder") }
             value={ settings.staticUnitSelect ?? "" }
           />
         </Form.Item>
-        <Form.Item label="Unit Source">
+        <Form.Item label={ t("data-importer-extensions.transformer.quantity-value-array.unit-source") }>
           <Select
             onChange={ (v) => {
                         update("unitSourceSelect", v);
                     } }
-            options={ UNIT_SOURCE_OPTIONS }
+            options={ UNIT_SOURCE_OPTIONS.map((option) => ({ ...option, label: t(option.label) })) }
             value={ settings.unitSourceSelect ?? "id" }
           />
         </Form.Item>
-        <Form.Item label="Null if no value">
+        <Form.Item label={ t("data-importer-extensions.transformer.quantity-value-array.null-if-no-value") }>
           <Checkbox
             checked={ settings.unitNullIfNoValueCheckbox ?? false }
             onChange={ (e) => {

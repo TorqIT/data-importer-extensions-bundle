@@ -49,3 +49,123 @@ data-importer-extensions.resolver.location-strategy.advanced-fallback-parent.hel
 data-importer-extensions.resolver.location-strategy.as-variant: Create as variant
 data-importer-extensions.resolver.location-strategy.sort-index-data-source-index: Sort Index Data Source Index
 data-importer-extensions.resolver.location-strategy.sort-index-data-source-index.help: Column holding the element's position among its siblings. Leave empty to keep the parent's own ordering.
+
+# Existing types
+data-importer-extensions.data-target.advanced-classification-store.field-name: Field Name
+data-importer-extensions.data-target.advanced-classification-store.write-if-source-is-empty: Write if Source is Empty
+data-importer-extensions.data-target.advanced-classification-store.write-if-target-is-not-empty: Write if Target is Not Empty
+data-importer-extensions.data-target.advancedClassificationStore: Advanced Classification Store
+data-importer-extensions.data-target.dynamic-localized-field.field-name: Field Name
+data-importer-extensions.data-target.dynamicLocalizedField: Dynamic Localized Field
+data-importer-extensions.data-target.fieldCollection: Field Collection
+data-importer-extensions.data-target.image-gallery-appender.include-duplicates: Include Duplicates
+data-importer-extensions.data-target.imageGalleryAppender: Image Gallery Appender
+data-importer-extensions.data-target.multiselect-merge.field-name: Field Name
+data-importer-extensions.data-target.multiselectMerge: Multiselect Merge
+data-importer-extensions.data-target.object-brick-field.brick-attribute: Brick Attribute
+data-importer-extensions.data-target.object-brick-field.brick-container-field: Brick Container Field
+data-importer-extensions.data-target.object-brick-field.write-if-source-is-empty: Write if Source is Empty
+data-importer-extensions.data-target.object-brick-field.write-if-target-is-not-empty: Write if Target is Not Empty
+data-importer-extensions.data-target.object-brick.brick-container-field: Brick Container Field
+data-importer-extensions.data-target.object-brick.remove-bricks-of-other-types: Remove Bricks Of Other Types
+data-importer-extensions.data-target.objectBrick: Object Brick
+data-importer-extensions.data-target.objectBrickField: Object Brick Field
+data-importer-extensions.data-target.property: Property
+data-importer-extensions.data-target.property.property-name: Property Name
+data-importer-extensions.data-target.table: Table
+data-importer-extensions.data-target.table.field-name: Field Name
+data-importer-extensions.data-target.table.write-if-source-is-empty: Write if Source is Empty
+data-importer-extensions.data-target.table.write-if-target-is-not-empty: Write if Target is Not Empty
+data-importer-extensions.data-target.tags: Tags
+data-importer-extensions.data-target.tags.create-tags-if-not-exists: Create Tags if Not Exists
+data-importer-extensions.data-target.tags.remove-other-tags: Remove Other Tags
+data-importer-extensions.interpreter.XMLSchemaBasedPreview: XML Schema Based Preview
+data-importer-extensions.interpreter.advanced-xlsx.header-row: Header Row
+data-importer-extensions.interpreter.advanced-xlsx.row-filter: Row Filter
+data-importer-extensions.interpreter.advanced-xlsx.row-filter.help: Expression to filter rows
+data-importer-extensions.interpreter.advanced-xlsx.save-header-name: Save Header Name
+data-importer-extensions.interpreter.advanced-xlsx.sheet-name: Sheet Name
+data-importer-extensions.interpreter.advanced-xlsx.unique-columns: Unique Columns
+data-importer-extensions.interpreter.advanced-xlsx.unique-columns.help: Comma-separated column names
+data-importer-extensions.interpreter.advancedXlsx: Advanced XLSX
+data-importer-extensions.interpreter.bulk-csv.delimiter: Delimiter
+data-importer-extensions.interpreter.bulk-csv.enclosure: Enclosure
+data-importer-extensions.interpreter.bulk-csv.escape: Escape
+data-importer-extensions.interpreter.bulk-csv.save-header-name: Save Header Name
+data-importer-extensions.interpreter.bulk-csv.skip-first-row: Skip First Row
+data-importer-extensions.interpreter.bulk-sql.uses-loader-query: Bulk SQL interpreter uses the query configuration from the Bulk SQL loader.
+data-importer-extensions.interpreter.bulk-xlsx.header-row: Header Row
+data-importer-extensions.interpreter.bulk-xlsx.row-filter: Row Filter
+data-importer-extensions.interpreter.bulk-xlsx.row-filter.help: Expression to filter rows
+data-importer-extensions.interpreter.bulk-xlsx.save-header-name: Save Header Name
+data-importer-extensions.interpreter.bulk-xlsx.sheet-name: Sheet Name
+data-importer-extensions.interpreter.bulk-xlsx.unique-columns: Unique Columns
+data-importer-extensions.interpreter.bulk-xlsx.unique-columns.help: Comma-separated column names
+data-importer-extensions.interpreter.bulkCsv: Bulk CSV
+data-importer-extensions.interpreter.bulkSql: Bulk SQL
+data-importer-extensions.interpreter.bulkXlsx: Bulk XLSX
+data-importer-extensions.interpreter.xml-schema-based-preview.schema: Schema
+data-importer-extensions.interpreter.xml-schema-based-preview.xpath: XPath
+data-importer-extensions.loader.bulk-sql.connection: Connection
+data-importer-extensions.loader.bulk-sql.connection.required: Connection is required.
+data-importer-extensions.loader.bulk-sql.from: FROM
+data-importer-extensions.loader.bulk-sql.from.help: e.g. table_name t INNER JOIN other_table o ON t.id = o.t_id
+data-importer-extensions.loader.bulk-sql.from.required: FROM is required.
+data-importer-extensions.loader.bulk-sql.group-by: GROUP BY
+data-importer-extensions.loader.bulk-sql.group-by.help: e.g. t.id, t.name
+data-importer-extensions.loader.bulk-sql.limit: LIMIT
+data-importer-extensions.loader.bulk-sql.select: SELECT
+data-importer-extensions.loader.bulk-sql.select.required: SELECT is required.
+data-importer-extensions.loader.bulk-sql.where: WHERE
+data-importer-extensions.loader.bulk-sql.where.help: e.g. t.status = 'active'
+data-importer-extensions.loader.bulkSql: Bulk SQL
+data-importer-extensions.resolver.loading-strategy.advanced-path.help: Dynamic path expression built from input data
+data-importer-extensions.resolver.loading-strategy.advancedPath: Advanced Path
+data-importer-extensions.resolver.loading-strategy.data-source-index: Data Source Index
+data-importer-extensions.resolver.loading-strategy.include-unpublished: Include Unpublished
+data-importer-extensions.resolver.loading-strategy.loadByKey: Load by Key
+data-importer-extensions.resolver.loading-strategy.property: Property
+data-importer-extensions.resolver.loading-strategy.property-name: Property Name
+data-importer-extensions.resolver.loading-strategy.property-name.required: Property name is required.
+data-importer-extensions.resolver.loading-strategy.search-path: Search Path
+data-importer-extensions.resolver.loading-strategy.search-path.help: Restrict search to a specific folder path
+data-importer-extensions.resolver.loading-strategy.search-path.placeholder: '(no restriction)'
+data-importer-extensions.resolver.loading-strategy.value-index: Value Index
+data-importer-extensions.resolver.loading-strategy.value-index.help: Data source column containing the property value
+data-importer-extensions.resolver.location-strategy.advancedParent: Advanced Parent
+data-importer-extensions.transformer.arithmetic.addition: Addition
+data-importer-extensions.transformer.arithmetic.arithmetic-operator: Arithmetic Operator
+data-importer-extensions.transformer.arithmetic.division: Division
+data-importer-extensions.transformer.arithmetic.multiplication: Multiplication
+data-importer-extensions.transformer.arithmetic.static-number: Static Number
+data-importer-extensions.transformer.arithmetic.subtraction: Subtraction
+data-importer-extensions.transformer.array-val.array-value-index-or-key: Array Value (index or key)
+data-importer-extensions.transformer.array-val.return-null-if-key-nonexistent: Return null if key nonexistent
+data-importer-extensions.transformer.array-val.search-arrays-recursive: Search Arrays (recursive)
+data-importer-extensions.transformer.as-table.column-delimiter: Column Delimiter
+data-importer-extensions.transformer.as-table.row-delimiter: Row Delimiter
+data-importer-extensions.transformer.as-video.video-type: Video Type
+data-importer-extensions.transformer.constant.constant-value: Constant Value
+data-importer-extensions.transformer.field-collection-operator.field-collection-key: Field Collection Key
+data-importer-extensions.transformer.field-collection-operator.field-collection-key.placeholder: e.g. MyFieldCollection
+data-importer-extensions.transformer.import-asset-advanced.asset-path: Asset Path
+data-importer-extensions.transformer.import-asset-advanced.url-property-name: URL Property Name
+data-importer-extensions.transformer.quantity-value-array.abbreviation: Abbreviation
+data-importer-extensions.transformer.quantity-value-array.null-if-no-value: Null if no value
+data-importer-extensions.transformer.quantity-value-array.static-unit-id: Static Unit (ID)
+data-importer-extensions.transformer.quantity-value-array.static-unit-id.placeholder: Leave empty to use source column
+data-importer-extensions.transformer.quantity-value-array.unit-id: Unit ID
+data-importer-extensions.transformer.quantity-value-array.unit-source: Unit Source
+data-importer-extensions.transformer.quantity-value-range-array.abbreviation: Abbreviation
+data-importer-extensions.transformer.quantity-value-range-array.null-if-no-value: Null if no value
+data-importer-extensions.transformer.quantity-value-range-array.static-unit-id: Static Unit (ID)
+data-importer-extensions.transformer.quantity-value-range-array.static-unit-id.placeholder: Leave empty to use source column
+data-importer-extensions.transformer.quantity-value-range-array.unit-id: Unit ID
+data-importer-extensions.transformer.quantity-value-range-array.unit-source: Unit Source
+data-importer-extensions.transformer.regex-replace.pattern: Pattern
+data-importer-extensions.transformer.regex-replace.replace: Replace
+data-importer-extensions.transformer.symfony-expression.expression: Expression
+data-importer-extensions.transformer.symfony-expression.expression.help: 'Available variables: attributes[0], attributes[1], … (values from selected source columns)'
+data-importer-extensions.transformer.symfony-expression.expression.placeholder: 'e.g. attributes[0] == ''Demo Value'' ? attributes[1] : null'
+data-importer-extensions.transformer.to-classification-store-key-value-pair.classification-store-id: Classification Store ID
+data-importer-extensions.transformer.to-classification-store-key-value-pair.classification-store-id.placeholder: Store ID

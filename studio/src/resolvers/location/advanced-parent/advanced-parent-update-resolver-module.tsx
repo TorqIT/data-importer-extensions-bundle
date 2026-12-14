@@ -9,7 +9,7 @@ export const AdvancedParentUpdateResolverModule: AbstractModule = {
         getResolverRegistry(container).registerDynamicType({
             id: "updateLocation.advancedParent",
             type: "advancedParent",
-            label: "Advanced Parent",
+            label: "data-importer-extensions.resolver.location-strategy.advancedParent",
             group: "updateLocation",
             renderSettings(props: DynamicTypeResolverRenderProps) {
                 return <AdvancedParentUpdateResolverSettings { ...props } />;

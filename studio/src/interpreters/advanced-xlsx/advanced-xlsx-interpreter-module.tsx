@@ -7,7 +7,7 @@ export const AdvancedXlsxInterpreterModule: AbstractModule = {
     onInit() {
         getInterpreterRegistry(container).registerDynamicType({
             id: "advancedXlsx",
-            label: "Advanced XLSX",
+            label: "data-importer-extensions.interpreter.advancedXlsx",
             renderSettings() {
                 return <AdvancedXlsxInterpreterSettings />;
             },
