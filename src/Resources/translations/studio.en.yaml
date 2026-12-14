@@ -3,6 +3,18 @@ data-importer-extensions.transformer.as-html-list.delimiter: Delimiter
 data-importer-extensions.transformer.as-html-list.delimiter.help: Use \n, \r or \t for a line break or tab
 data-importer-extensions.transformer.if-not-empty.converted-value: Value When Not Empty
 data-importer-extensions.transformer.index-at.index: Index / Key
+data-importer-extensions.transformer.load-or-create-data-object.load-strategy: Load Strategy
+data-importer-extensions.transformer.load-or-create-data-object.load-strategy.id: By ID
+data-importer-extensions.transformer.load-or-create-data-object.load-strategy.path: By Path
+data-importer-extensions.transformer.load-or-create-data-object.load-strategy.attribute: By Attribute
+data-importer-extensions.transformer.load-or-create-data-object.class: Class
+data-importer-extensions.transformer.load-or-create-data-object.attribute-name: Attribute Name
+data-importer-extensions.transformer.load-or-create-data-object.partial-match: Accept Partial Match
+data-importer-extensions.transformer.load-or-create-data-object.language: Language
+data-importer-extensions.transformer.load-or-create-data-object.load-unpublished: Load Unpublished
+data-importer-extensions.transformer.load-or-create-data-object.create-if-not-found: Create If Not Found
+data-importer-extensions.transformer.load-or-create-data-object.create-path: Create Path
+data-importer-extensions.transformer.load-or-create-data-object.publish-on-create: Publish On Create
 
 # Loading strategies
 data-importer-extensions.resolver.loading-strategy.advancedPathWithSlash: Advanced Path With Slash

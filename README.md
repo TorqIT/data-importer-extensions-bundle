@@ -236,6 +236,12 @@ Replaces every non-empty value with the configured value and leaves empty values
 
 Splits a string on the configured delimiter (default `|`) and returns an HTML bulleted list (`<ul><li>…</li></ul>`). Items are trimmed and HTML-escaped, and empty items are dropped. Use `\n`, `\r` or `\t` in the delimiter for a line break or tab. When the input is an array, the items of every element go into one list.
 
+### Load or Create Data Object
+
+Loads a data object by ID, path or attribute, with the same settings as the core **Load Data Object** operator. With the attribute strategy it can also create the object when none is found: **Create If Not Found** creates it in **Create Path** under a key made from the input value, sets the selected attribute to that value, and publishes it when **Publish On Create** is on. Objects are not created in a preview.
+
+Its type is `loadOrCreateDataObject`. Up to v7 this operator replaced the core one under the type `loadDataObject`; the core operator is now left as it is. A config that uses `loadDataObject` with `createIfNotFound` no longer creates objects until its type is changed to `loadOrCreateDataObject`.
+
 ## Element Loading
 
 ### Advanced Path Strategy
