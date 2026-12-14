@@ -24,6 +24,7 @@ import { AdvancedParentUpdateResolverModule } from "./resolvers/location/advance
 import { AdvancedParentWithFallbackResolverModule } from "./resolvers/location/advanced-parent-with-fallback/advanced-parent-with-fallback-resolver-module";
 import { AdvancedParentWithSlashResolverModule } from "./resolvers/location/advanced-parent-with-slash/advanced-parent-with-slash-resolver-module";
 import { FindParentWithAdvancedFallbackResolverModule } from "./resolvers/location/find-parent-with-advanced-fallback/find-parent-with-advanced-fallback-resolver-module";
+import { FindParentWithAdvancedFallbackAndSortIndexResolverModule } from "./resolvers/location/find-parent-with-advanced-fallback-and-sort-index/find-parent-with-advanced-fallback-and-sort-index-resolver-module";
 import { ArithmeticTransformerModule } from "./transformers/arithmetic/arithmetic-transformer-module";
 import { ArrayValTransformerModule } from "./transformers/array-val/array-val-transformer-module";
 import { AsCountryCodeTransformerModule } from "./transformers/as-country-code/as-country-code-transformer-module";
@@ -83,6 +84,7 @@ export default {
         moduleSystem.registerModule(AdvancedParentWithFallbackResolverModule);
         moduleSystem.registerModule(AdvancedParentWithSlashResolverModule);
         moduleSystem.registerModule(FindParentWithAdvancedFallbackResolverModule);
+        moduleSystem.registerModule(FindParentWithAdvancedFallbackAndSortIndexResolverModule);
 
         // transformers
         moduleSystem.registerModule(ArithmeticTransformerModule);

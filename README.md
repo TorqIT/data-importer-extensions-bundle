@@ -275,6 +275,10 @@ Works like the Advanced Parent Strategy, and also uses the **Fallback Path** whe
 
 Extends the stock Find Parent strategy. When the parent object is not found, the element is placed in the **Advanced Fallback Parent**, a folder built with the **Path** syntax (slashes inside values start a new folder level) and created if it does not exist. The static **Fallback Path** is used only if that folder cannot be resolved.
 
+### Find Parent (Advanced Fallback + Sort Index) Strategy
+
+Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen and the row holds a non-negative number, the element gets that index and its parent is switched to index sorting. Rows without a number are placed as usual.
+
 # License
 
 This bundle is licensed under the Pimcore Open Core License (POCL)
