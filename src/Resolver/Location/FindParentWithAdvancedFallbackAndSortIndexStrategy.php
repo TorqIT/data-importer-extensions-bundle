@@ -9,6 +9,7 @@ use Pimcore\Bundle\DataImporterBundle\Tool\DataObjectLoader;
 use Pimcore\Cache;
 use Pimcore\Model\DataObject;
 use Pimcore\Model\DataObject\AbstractObject;
+use Pimcore\Model\DataObject\Concrete;
 use Pimcore\Model\Element\ElementInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use Symfony\Component\Lock\LockFactory;
@@ -16,8 +17,9 @@ use Symfony\Component\Lock\LockFactory;
 /**
  * Find Parent (Advanced Fallback) strategy that can also take the element's position among its
  * siblings from a second, optional data source column. When that column is configured, the row
- * carries a non-negative number and the parent lookup found the parent, the element gets that
- * index and the parent is switched to index sorting. Fallback folders keep their own sorting.
+ * carries a non-negative number and the parent lookup found an object, the element gets that
+ * index and the parent is switched to index sorting. A folder is never switched, whether it was
+ * found by the lookup or is the fallback.
  */
 #[AutoconfigureTag(name: 'pimcore.datahub.data_importer.resolver.location', attributes: ['type' => 'findParentWithAdvancedFallbackAndSortIndex'])]
 class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindParentWithAdvancedFallbackStrategy
@@ -41,7 +43,7 @@ class FindParentWithAdvancedFallbackAndSortIndexStrategy extends AbstractFindPar
     {
         $element = parent::placeUnderFoundParent($element, $parent, $inputData);
 
-        if ($this->sortIndexDataSourceIndex === null) {
+        if ($this->sortIndexDataSourceIndex === null || !$parent instanceof Concrete) {
             return $element;
         }
 

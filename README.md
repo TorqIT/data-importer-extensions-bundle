@@ -281,7 +281,7 @@ Extends the stock Find Parent strategy. When the parent object is not found, the
 
 ### Find Parent (Advanced Fallback + Sort Index) Strategy
 
-Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen, the row holds a non-negative number and the parent was found, the element gets that index and its parent is switched to index sorting in ascending order. Rows without a number, and elements placed in a fallback folder, are placed as usual.
+Works like the Find Parent (Advanced Fallback) strategy and can also set the element's position among its siblings. When a **Sort Index Data Source Index** column is chosen, the row holds a non-negative number and the parent found is an object, the element gets that index and its parent is switched to index sorting in ascending order. A folder is never switched to index sorting: rows without a number, and elements whose parent is a folder (found by path or ID, or the fallback folder), are placed as usual.
 
 # License
 
