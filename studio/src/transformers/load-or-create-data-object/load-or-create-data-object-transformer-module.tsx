@@ -5,8 +5,8 @@ import { getTransformerRegistry } from "../../common/consts/registries";
 
 export const LoadOrCreateDataObjectTransformerModule: AbstractModule = {
     onInit() {
-        getTransformerRegistry(container).overrideDynamicType({
-            id: "loadDataObject",
+        getTransformerRegistry(container).registerDynamicType({
+            id: "loadOrCreateDataObject",
             label: "Load or Create Data Object",
             group: "loadImport",
             renderSettings(settings, onChange) {
