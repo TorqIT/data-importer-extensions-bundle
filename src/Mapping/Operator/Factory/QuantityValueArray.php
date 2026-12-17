@@ -12,7 +12,7 @@ use Pimcore\Model\DataObject\QuantityValue\Unit;
 
 class QuantityValueArray extends BaseQuantityValueArray
 {
-    protected string $unitSource = 'id';
+    protected ?string $unitSource = 'id';
     protected ?string $staticUnitId = null;
     protected bool $unitNullIfNoValue = false;
 
