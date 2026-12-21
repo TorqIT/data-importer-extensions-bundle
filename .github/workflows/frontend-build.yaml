@@ -20,7 +20,7 @@ jobs:
   frontend-build:
     permissions:
       contents: write
-    uses: pimcore/workflows-collection-public/.github/workflows/reusable-studio-frontend-build.yaml@56c862d42dcf81410ed6991d7f7c663516aacdfb # main
+    uses: pimcore/workflows-collection-public/.github/workflows/reusable-studio-frontend-build.yaml@8846e203567274ae417458262ff1483b7930987c # main
     with:
       working-directory: ./studio
       node-version: "26"
