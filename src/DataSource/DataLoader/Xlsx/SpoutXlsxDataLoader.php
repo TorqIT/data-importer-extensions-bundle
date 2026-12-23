@@ -30,7 +30,7 @@ class SpoutXlsxDataLoader implements XlsxDataLoaderInterface
             }
 
             foreach($currentSheet->getRowIterator() as $row){
-                $cells = $row->getCells();
+                $cells = $row->cells;
                 $dataRow = [];
                 foreach ($cells as $cell) {
                     if($cell instanceof FormulaCell){
