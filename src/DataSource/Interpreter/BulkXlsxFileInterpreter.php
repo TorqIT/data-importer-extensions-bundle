@@ -45,9 +45,7 @@ class BulkXlsxFileInterpreter extends XlsxFileInterpreterWithColumnNames
         $data = array_slice($data, $this->headerRow);
 
         $tmpCsv = tempnam(sys_get_temp_dir(), 'pimcore_bulk_load');
-        $options = new Options();
-        $options->FIELD_ENCLOSURE = "'";
-        $writer = new Writer($options);
+        $writer = new Writer(new Options(FIELD_ENCLOSURE: "'"));
         $writer->openToFile($tmpCsv);
         /** @var Carbon $carbonNow */
         $carbonNow = Carbon::now();
